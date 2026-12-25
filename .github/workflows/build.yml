@@ -18,11 +18,11 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk Thor-Navegacao-v1.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk Thor-Navegacao-v2.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Thor-Navegacao-v1
-          path: Thor-Navegacao-v1.apk
-      - run: gh release create v1 Thor-Navegacao-v1.apk --title "Thor Navegação v1" --notes "Primeira versão" || gh release upload v1 Thor-Navegacao-v1.apk --clobber
+          name: Thor-Navegacao-v2
+          path: Thor-Navegacao-v2.apk
+      - run: gh release create v2 Thor-Navegacao-v2.apk --title "Thor Navegação v2" --notes "Ícone próprio e versão 2" || gh release upload v2 Thor-Navegacao-v2.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
