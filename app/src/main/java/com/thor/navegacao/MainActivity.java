@@ -1,0 +1,3 @@
+package com.thor.navegacao;
+import android.app.*; import android.os.*; import android.content.*; import android.provider.Settings; import android.widget.*;
+public class MainActivity extends Activity { public void onCreate(Bundle b){super.onCreate(b); LinearLayout l=new LinearLayout(this); l.setOrientation(1); l.setPadding(32,48,32,32); TextView t=new TextView(this); t.setText("Thor Navegação\n\nAtive o serviço de acessibilidade para mostrar a barra inferior. Para remover a barra, desative o serviço."); t.setTextSize(22); l.addView(t); Button a=new Button(this); a.setText("Ativar / desativar navegação"); a.setOnClickListener(v->startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))); l.addView(a); setContentView(l); } }
